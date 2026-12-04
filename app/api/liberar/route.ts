@@ -32,4 +32,4 @@ export const POST = rota('liberar', async (req) => {
   // Trava só depois de gerar: se a geração falhar, o cliente pode tentar de novo.
   if (!(await travarEntrega(r.mp.id))) return erro(409, 'ja_entregue');
   return ok({ html });
-});
+})
