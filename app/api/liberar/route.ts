@@ -39,7 +39,7 @@ export const POST = rota('liberar', async (req) => {
     if (orc?.email) {
       await avisarPainel({ email: orc.email, plano: 'avulso', validade: '', aceita_emails: false, usou_pdf: true });
     }
-  } catch { /* ignora: o painel é secundário */ }
+  } catch (e) { console.error('[painel] erro ao preparar o aviso:', e); } // o painel é secundário
 
   return ok({ html });
 });
